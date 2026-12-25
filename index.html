@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Her's Flowers</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 52% 48%, #17392d, transparent 48%),
+    #050908;
+  font-family: Georgia, serif;
+}
+
+.scene {
+  position: relative;
+  width: min(100vw, 760px);
+  height: min(100vh, 760px);
+  min-height: 540px;
+  overflow: hidden;
+}
+
+.title {
+  position: absolute;
+  top: 7%;
+  left: 7%;
+  color: white;
+  font-size: 25px;
+  font-style: italic;
+  letter-spacing: 2px;
+  transform: rotate(-5deg);
+  text-shadow: 0 0 12px white;
+}
+
+.bouquet {
+  position: absolute;
+  width: 75%;
+  height: 76%;
+  left: 50%;
+  bottom: 4%;
+  transform: translateX(-50%);
+}
+
+.stem {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  width: 5px;
+  height: var(--h);
+  transform: rotate(var(--r));
+  transform-origin: bottom;
+  border-radius: 100%;
+  background: linear-gradient(90deg,#1c4936,#80a36a,#294e38);
+  animation: stemSway 5s ease-in-out infinite alternate;
+}
+
+.leaf {
+  position: absolute;
+  width: var(--w);
+  height: var(--h);
+  left: 50%;
+  bottom: var(--b);
+  background: linear-gradient(120deg,#173d2b,#6e9860,#254a32);
+  border-radius: 100% 0 100% 0;
+  transform: rotate(var(--rot));
+  transform-origin: 0 100%;
+}
+
+.leaf::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 85%;
+  left: 48%;
+  top: 7%;
+  background: rgba(195,220,153,.4);
+}
+
+.flower {
+  position: absolute;
+  left: calc(50% + var(--x));
+  bottom: var(--y);
+  width: 68px;
+  height: 83px;
+  transform: translateX(-50%) rotate(var(--tilt));
+  animation: flowerSway 4.8s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 8px rgba(255,110,158,.2));
+}
+
+.petal {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  width: 27px;
+  height: 49px;
+  transform-origin: 50% 100%;
+  border-radius: 75% 75% 45% 45%;
+  background: linear-gradient(110deg,#a91e55,#e95b91,#ff9dbb,#c22e69);
+  box-shadow: inset -3px -4px 7px rgba(91,0,38,.2);
+  animation: bloom 2.2s ease both;
+}
+
+.p1 {
+  transform: translateX(-50%) rotate(-37deg) scale(.88);
+}
+
+.p2 {
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.p3 {
+  transform: translateX(-50%) rotate(37deg) scale(.9);
+}
+
+.p4 {
+  transform: translateX(-50%) rotate(-17deg) scale(.95);
+  z-index: 1;
+}
+
+.p5 {
+  transform: translateX(-50%) rotate(17deg) scale(.95);
+  z-index: 1;
+}
+
+.white .petal {
+  width: 18px;
+  height: 27px;
+  bottom: 10px;
+  background: linear-gradient(110deg,#c8b9a6,#fff7e9,#e7d8c9);
+}
+
+.white .p1 {
+  transform: translateX(-50%) rotate(-72deg);
+}
+
+.white .p2 {
+  transform: translateX(-50%);
+}
+
+.white .p3 {
+  transform: translateX(-50%) rotate(72deg);
+}
+
+.white .p4 {
+  transform: translateX(-50%) rotate(-36deg);
+}
+
+.white .p5 {
+  transform: translateX(-50%) rotate(36deg);
+}
+
+.center {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 8px;
+  width: 8px;
+  height: 8px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #e9bd70;
+  box-shadow: 0 0 8px #f5d28c;
+}
+
+.signature {
+  position: absolute;
+  right: 8%;
+  bottom: 8%;
+  font-size: 60px;
+  font-style: italic;
+  color: white;
+  text-shadow: 0 0 10px #d9f2ee;
+  transform: rotate(-10deg);
+  animation: signGlow 4s infinite;
+}
+
+.glow {
+  position: absolute;
+  left: 50%;
+  bottom: 7%;
+  width: 70%;
+  height: 16%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgba(0,0,0,.45);
+  filter: blur(24px);
+}
+
+.spark {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #e9f8e9;
+  box-shadow: 0 0 9px 2px rgba(205,245,221,.7);
+  animation: twinkle var(--t) ease-in-out infinite;
+  animation-delay: var(--d);
+}
+
+.hint {
+  position: absolute;
+  bottom: 2.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 11px Arial;
+  letter-spacing: 2px;
+  color: rgba(226,239,231,.42);
+  white-space: nowrap;
+}
+
+@keyframes bloom {
+  from {
+    opacity: 0;
+    scale: .25;
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes flowerSway {
+  from { rotate: -2deg; }
+  to { rotate: 2deg; }
+}
+
+@keyframes stemSway {
+  from { rotate: calc(var(--r) - 1deg); }
+  to { rotate: calc(var(--r) + 1deg); }
+}
+
+@keyframes twinkle {
+  0%,100% {
+    opacity: 0;
+    transform: translateY(5px) scale(.5);
+  }
+  50% {
+    opacity: .8;
+    transform: translateY(-9px) scale(1.2);
+  }
+}
+
+@keyframes signGlow {
+  0%,100% {
+    opacity: .78;
+    text-shadow: 0 0 8px #d9f2ee;
+  }
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 16px #d9f2ee,0 0 30px #c2e7dc;
+  }
+}
+
+@media(max-width:520px) {
+  .bouquet {
+    width: 94%;
+    height: 70%;
+    bottom: 8%;
+  }
+  .flower {
+    scale: .8;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+  <div class="glow"></div>
+
+  <div class="bouquet">
+
+    <!-- STEMS -->
+    <div class="stem" style="--h:76%;--r:-27deg"></div>
+    <div class="stem" style="--h:83%;--r:-18deg"></div>
+    <div class="stem" style="--h:88%;--r:-10deg"></div>
+    <div class="stem" style="--h:91%;--r:0deg"></div>
+    <div class="stem" style="--h:86%;--r:12deg"></div>
+    <div class="stem" style="--h:82%;--r:21deg"></div>
+    <div class="stem" style="--h:75%;--r:29deg"></div>
+
+    <!-- LEAVES -->
+    <div class="leaf" style="--w:45px;--h:125px;--b:17%;--rot:-48deg"></div>
+    <div class="leaf" style="--w:38px;--h:112px;--b:25%;--rot:30deg"></div>
+    <div class="leaf" style="--w:33px;--h:100px;--b:8%;--rot:-20deg"></div>
+    <div class="leaf" style="--w:42px;--h:120px;--b:31%;--rot:48deg"></div>
+    <div class="leaf" style="--w:28px;--h:85px;--b:39%;--rot:-58deg"></div>
+
+    <!-- PINK TULIPS -->
+    <div class="flower" style="--x:-130px;--y:67%;--tilt:-13deg">
+      <i class="petal p1"></i><i class="petal p2"></i>
+      <i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i>
+    </div>
+
+    <div class="flower" style="--x:-72px;--y:78%;--tilt:-5deg">
+      <i class="petal p1"></i><i class="petal p2"></i>
+      <i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i>
+    </div>
+
+    <div class="flower" style="--x:0px;--y:75%;--tilt:5deg">
+      <i class="petal p1"></i><i class="petal p2"></i>
+      <i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i>
+    </div>
+
+    <div class="flower" style="--x:72px;--y:84%;--tilt:10deg">
+      <i class="petal p1"></i><i class="petal p2"></i>
+      <i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i>
+    </div>
+
+    <div class="flower" style="--x:130px;--y:72%;--tilt:17deg">
+      <i class="petal p1"></i><i class="petal p2"></i>
+      <i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i>
+    </div>
+
+    <div class="flower" style="--x:-42px;--y:91%;--tilt:-8deg">
+      <i class="petal p1"></i><i class="petal p2"></i>
+      <i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i>
+    </div>
+
+    <div class="flower" style="--x:94px;--y:94%;--tilt:12deg">
+      <i class="petal p1"></i><i class="petal p2"></i>
+      <i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i>
+    </div>
+
+    <!-- WHITE FLOWERS -->
+    <div class="flower white" style="--x:-105px;--y:87%;--tilt:-8deg">
+      <i class="petal p1"></i><i class="petal p2"></i>
+      <i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i>
+      <b class="center"></b>
+    </div>
+
+    <div class="flower white" style="--x:-58px;--y:96%;--tilt:8deg">
+      <i class="petal p1"></i><i class="petal p2"></i>
+      <i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i>
+      <b class="center"></b>
+    </div>
+
+    <div class="flower white" style="--x:36px;--y:98%;--tilt:-4deg">
+      <i class="petal p1"></i><i class="petal p2"></i>
+      <i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i>
+      <b class="center"></b>
+    </div>
+
+    <div class="flower white" style="--x:112px;--y:88%;--tilt:12deg">
+      <i class="petal p1"></i><i class="petal p2"></i>
+      <i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i>
+      <b class="center"></b>
+    </div>
+
+  </div>
+  <div class="hint">FOR MOMMY SIRINA AND MY PRETTY SAADA AND MY SWEET HOUDA</div>
+
+</div>
+
+<script>
+const scene = document.querySelector('.scene');
+
+for (let i = 0; i < 24; i++) {
+  const s = document.createElement('span');
+
+  s.className = 'spark';
+  s.style.left = (8 + Math.random() * 84) + '%';
+  s.style.top = (12 + Math.random() * 76) + '%';
+
+  s.style.setProperty('--t', (2.5 + Math.random() * 4) + 's');
+  s.style.setProperty('--d', (-Math.random() * 6) + 's');
+
+  scene.appendChild(s);
+}
+
+// Mouse movement effect
+scene.addEventListener('pointermove', e => {
+  const r = scene.getBoundingClientRect();
+
+  const x = (e.clientX - r.left) / r.width - .5;
+  const y = (e.clientY - r.top) / r.height - .5;
+
+  document.querySelector('.bouquet').style.translate =
+    `${x * 7}px ${y * 5}px`;
+});
+
+scene.addEventListener('pointerleave', () => {
+  document.querySelector('.bouquet').style.translate = '0 0';
+});
+</script>
+
+</body>
+</html>
